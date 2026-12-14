@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <title>Cuidadora de cabello ondulado y blusa verde</title>
+  <rect width="240" height="240" fill="#ffe0c5"/>
+  <g transform="rotate(-5 120 123)">
+    <path fill="#45282b" d="M37 104C37 48 70 17 114 20c18-8 50-2 70 25 16 22 15 44 17 69 2 38 32 46 20 78-13 36-47 40-102 37S7 218 16 176c5-23 22-34 21-72"/>
+    <path d="M46 97c-7 43-5 58-26 61m173-69c8 22 3 60 31 65" stroke="#45282b" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path fill="#5d3531" d="M61 83c-6 31 10 60-10 80 13-6 15-12 19-20-4 28-31 27-33 46 1-28 20-26 16-65-2-14 1-30 8-41m120 39c-7 33 1 43 25 52-13-12-15-16-19-25 9 13 14 13 17 14-15-14-13-29-23-41"/>
+    <path fill="#f5b07f" d="M98 146v27c-2 9-20 9-27 14l8 58h87l12-52c-19-9-28-9-29-22v-25"/>
+    <path fill="#d27658" d="M98 156v23c17 9 42 0 51-16v-11"/>
+    <path fill="#f5b07f" d="M68 107C49 91 47 130 64 137c6 2 10-1 12-5m98-25c20-15 19 25 3 30-5 2-10-1-11-7"/>
+    <path d="M59 116q7-7 8 10m114-10q-6-7-9 10" stroke="#d47656" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M64 134c-11-1-12 19-2 21 10 2 11-14 8-17m107-4c12-2 10 20 1 20s-11-12-8-15" stroke="#ffcc52" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path fill="#f9b585" d="M66 98c0-35 23-54 55-54s56 22 55 54c0 34-10 55-37 68-11 5-21 7-33 2-30-12-40-36-40-70"/>
+    <path fill="#e99265" d="M67 107c13-22 39-20 59-45 6 12 22 23 49 28v-7l-46-39-48 14-16 19"/>
+    <path fill="#45282b" d="M66 116c-7-5-9-37 3-54 22-32 59-33 84-19q32 16 22 66c-3-27-40-28-48-54-20 32-53 22-61 61"/>
+    <path fill="#734037" d="M65 73c4-19 25-43 55-41-18 3-31 14-35 19 15-10 25-11 34-12C95 48 81 67 65 73m69-40q28 1 39 27-21-17-29-18l8 9q-12-7-18-18"/>
+    <g fill="#ed825d">
+      <ellipse cx="86" cy="129" rx="13" ry="7"/>
+      <ellipse cx="153" cy="129" rx="13" ry="7"/>
+    </g>
+    <g fill="#a54e37">
+      <circle cx="84" cy="127" r="1.6"/><circle cx="92" cy="130" r="1.4"/><circle cx="99" cy="125" r="1.5"/>
+      <circle cx="141" cy="126" r="1.5"/><circle cx="148" cy="130" r="1.4"/><circle cx="155" cy="126" r="1.6"/>
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#522c28" stroke-width="5" d="M81 99q9-8 22-4m30-1q11-5 22 3"/>
+      <path stroke="#d06a4a" stroke-width="3" d="M117 114q-2 7-5 10t6 4"/>
+      <path stroke="#422428" stroke-width="3" d="M83 109q3 4 8 3m59-5q-3 4-7 3"/>
+    </g>
+    <g fill="#342127">
+      <ellipse cx="95" cy="113" rx="5.8" ry="8.3"/>
+      <ellipse cx="141" cy="112" rx="5.8" ry="8.3"/>
+    </g>
+    <g fill="#fffefa">
+      <circle cx="93" cy="110" r="1.8"/><circle cx="139" cy="109" r="1.8"/>
+    </g>
+    <path fill="#842e31" d="M100 137q16 6 36-1c-3 18-27 23-36 1"/>
+    <path fill="#fffaf4" d="M102 138q15 5 31-1-2 9-16 8-10 0-15-7"/>
+    <path fill="#f38376" d="M111 149q6-6 15 0-9 5-15 0"/>
+  </g>
+  <path fill="#158469" d="M26 244c1-32 19-49 64-59 2 28 70 23 72-4q46 4 57 63"/>
+  <path fill="#08634e" d="M52 240l8-22 1 22m127 0-7-25 1 25"/>
+  <path d="M88 186c4 31 75 25 77-4" stroke="#a5dfbd" stroke-width="4" fill="none"/>
+  <path fill="#fff8d8" d="M143 224c-19-9-1-22 4-6 10-18 22 0 6 3 20 3 11 20-2 8 4 18-17 12-7-1-15 12-19-7-1-4"/>
+  <circle cx="148" cy="224" r="5" fill="#ffbf4c"/>
+</svg>

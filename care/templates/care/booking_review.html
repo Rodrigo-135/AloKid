@@ -1,0 +1,32 @@
+{% load ui %}
+{% if booking.review or is_family %}
+<section class="panel res-section">
+  {% if booking.review %}
+    <h2>{% icon "star" %} Calificación de la familia</h2>
+    <strong>{{ booking.review.rating }} de 5 estrellas</strong>
+    <p>{{ booking.review.comment }}</p>
+  {% else %}
+    <h2>{% icon "star" %} Califica el servicio</h2>
+    <p>Tu opinión se publicará en el perfil de {{ booking.carer.first_name }}. Puedes calificar el turno una sola vez.</p>
+    <form method="post" id="review-form" action="{% url 'action' booking.pk 'review' %}" class="res-fields">
+      {% csrf_token %}
+      <div>
+        <label for="review-rating">Calificación</label>
+        <select id="review-rating" name="rating" required>
+          <option value="">Selecciona una opción</option>
+          <option value="5">5 estrellas</option>
+          <option value="4">4 estrellas</option>
+          <option value="3">3 estrellas</option>
+          <option value="2">2 estrellas</option>
+          <option value="1">1 estrella</option>
+        </select>
+      </div>
+      <div>
+        <label for="review-comment">Comentario público</label>
+        <textarea id="review-comment" name="comment" required maxlength="600" rows="3" placeholder="Cuéntanos tu experiencia sin incluir datos personales."></textarea>
+      </div>
+      <button class="btn">Publicar calificación</button>
+    </form>
+  {% endif %}
+</section>
+{% endif %}

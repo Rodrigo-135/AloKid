@@ -1,0 +1,31 @@
+{% load ui %}
+<section class="panel res-section">
+  <h2>{% icon "credit-card" %} Detalle del pago</h2>
+  <dl class="res-bill">
+    <div><dt>Tarifa por hora</dt><dd>{{ booking.rate|clp }}</dd></div>
+    <div><dt>Neto cuidadora</dt><dd>{{ booking.net|clp }}</dd></div>
+    <div><dt>Comisión incluida ({{ booking.commission_percent }} %)</dt><dd>{{ booking.commission|clp }}</dd></div>
+    <div><dt>Total CLP</dt><dd>{{ booking.total|clp }}</dd></div>
+  </dl>
+  {% for payment in payments %}
+    {% if payment.status == "declined" %}
+      <p class="muted small">Pago rechazado · {{ payment.created_at|date:"d/m/Y H:i" }} h</p>
+    {% else %}
+      <div class="res-receipt" id="receipt">
+        <h3>Comprobante de prueba</h3>
+        <p class="small">ALOKID-{{ payment.pk|stringformat:"06d" }} · {{ payment.amount|clp }}</p>
+        <p class="small">Pago aprobado · {{ payment.created_at|date:"d/m/Y H:i" }} h</p>
+        {% if payment.refunded_at %}
+          <strong>Reembolso simulado completado</strong>
+          <p class="small">{{ payment.amount|clp }} · {{ payment.refunded_at|date:"d/m/Y H:i" }} h</p>
+        {% endif %}
+      </div>
+    {% endif %}
+  {% empty %}
+    <p class="small muted">Sin pagos registrados.</p>
+  {% endfor %}
+  <div class="res-guarantee">
+    <h3>{% icon "shield" %} Garantía simulada</h3>
+    <p class="small">AloKid registra y atiende las alertas de prueba. Si cancelas antes del inicio, se simula el reembolso total del pago aprobado.</p>
+  </div>
+</section>

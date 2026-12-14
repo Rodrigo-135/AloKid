@@ -1,0 +1,13 @@
+Saved /workspace/work/windows/colorama-0.4.6-py2.py3-none-any.whl
+Saved /workspace/work/windows/asgiref-3.13.0-py3-none-any.whl
+Saved /workspace/work/windows/django-5.2.20-py3-none-any.whl
+Saved /workspace/work/windows/pillow-13.0.0-cp312-cp312-win_amd64.whl
+Saved /workspace/work/windows/qrcode-8.2-py3-none-any.whl
+Saved /workspace/work/windows/sqlparse-0.6.1-py3-none-any.whl
+Saved /workspace/work/windows/tzdata-2026.6-py2.py3-none-any.whl
+Saved /workspace/work/windows/whitenoise-6.12.0-py3-none-any.whl
+Saved /workspace/work/windows/playwright-1.62.0-py3-none-win_amd64.whl
+Saved /workspace/work/windows/greenlet-3.5.5-cp312-cp312-win_amd64.whl
+Saved /workspace/work/windows/pyee-13.0.1-py3-none-any.whl
+Saved /workspace/work/windows/typing_extensions-4.16.0-py3-none-any.whl
+Successfully downloaded colorama asgiref Django pillow qrcode sqlparse tzdata whitenoise playwright greenlet pyee typing_extensions

@@ -1,0 +1,16 @@
+.venv/
+.env
+.env.*
+*.sqlite3*
+.private-key
+private/
+__pycache__/
+*.py[cod]
+*.log
+.pytest_cache/
+.ruff_cache/
+.coverage
+.vscode/
+.idea/
+.DS_Store
+evidencia-local/

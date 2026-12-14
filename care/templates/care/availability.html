@@ -1,0 +1,35 @@
+{% extends "care/base.html" %}
+{% load ui %}
+{% block title %}Mi disponibilidad · AloKid{% endblock %}
+{% block content %}
+<section class="container page stack">
+  <h1>Mi disponibilidad</h1>
+  <div class="columns">
+    <div class="stack">
+      <section class="panel stack">
+        <div class="between"><h2>Mi perfil</h2><span class="badge {% if not user.profile.verified %}warn{% endif %}">{{ user.profile.get_review_status_display }}</span></div>
+        <p>{{ user.get_full_name }} · {{ user.profile.commune }} · {{ user.profile.rate|clp }} por hora</p>
+        {% if user.profile.verified %}
+          <a class="text-link" href="{% url 'profile' user.pk %}">Ver perfil público {% icon "arrow-up-right" %}</a>
+        {% else %}<p>Solo las cuidadoras con antecedentes ficticios aprobados aparecen en las búsquedas y pueden recibir solicitudes.</p>{% endif %}
+        {% if user.profile.review_note %}<p class="muted small">Revisión · {{ user.profile.review_note }}</p>{% endif %}
+      </section>
+      <section class="panel stack">
+        <h2>Horarios registrados</h2>
+        {% for slot in slots %}
+        <div class="between line-item">
+          <span>{{ slot.start|date:"D j b"|capfirst }} · <strong>{{ slot.start|date:"H:i" }} – {{ slot.end|date:"H:i" }}</strong></span>
+          <form method="post" action="{% url 'remove_slot' slot.pk %}">{% csrf_token %}<button class="text-btn small" type="submit">{% icon "trash-2" %} Quitar</button></form>
+        </div>
+        {% empty %}<p>Agrega tu primer horario para indicar cuándo puedes recibir solicitudes.</p>{% endfor %}
+      </section>
+    </div>
+    <form method="post" class="panel stack">
+      <h2>Agregar horario</h2>
+      {% csrf_token %}
+      {% include "care/schedule.html" %}
+      <button class="btn" type="submit">{% icon "plus" %} Agregar horario</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

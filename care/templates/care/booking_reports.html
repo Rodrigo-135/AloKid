@@ -1,0 +1,74 @@
+{% load ui %}
+<section class="panel res-section" id="reports">
+  <h2>{% icon "clock" %} {% if booking.status == "active" %}Seguimiento{% else %}Horario efectivo{% endif %}</h2>
+  <div class="res-times">
+    <div>
+      <span>Inicio</span>
+      <strong>{{ booking.started_at|date:"H:i" }} h</strong>
+      <span>{{ booking.started_at|date:"d/m/Y" }}</span>
+    </div>
+    {% if booking.finished_at %}
+      <div>
+        <span>Cierre</span>
+        <strong>{{ booking.finished_at|date:"H:i" }} h</strong>
+        <span>{{ booking.finished_at|date:"d/m/Y" }}</span>
+      </div>
+    {% elif service_time %}
+      <div>
+        <span>Hora del servicio</span>
+        <strong>{{ service_time|date:"H:i" }} h</strong>
+        <span>{{ service_time|date:"d/m/Y" }}</span>
+      </div>
+    {% endif %}
+  </div>
+  {% if booking.demo_minutes %}
+    <p class="small muted">Esta reserva incluye {{ booking.demo_minutes }} minutos simulados.</p>
+  {% endif %}
+  {% if booking.status == "active" and service_time %}
+    {% if is_carer and can_report %}
+      <form method="post" id="report-form" action="{% url 'action' booking.pk 'report' %}" enctype="multipart/form-data" class="res-fields">
+        {% csrf_token %}
+        <input type="hidden" name="block" value="{{ next_block }}">
+        <div>
+          <label for="report-text">Reporte del bloque {{ next_block }} · {{ next_minutes }} minutos</label>
+          <textarea required id="report-text" name="text" rows="3" maxlength="1200" placeholder="¿Qué actividades realizaron?"></textarea>
+        </div>
+        <div>
+          <label for="report-image">Imagen ficticia (opcional)</label>
+          <input type="file" id="report-image" name="image" accept="image/jpeg,image/png" aria-describedby="report-help">
+          <p id="report-help" class="small muted">JPG o PNG de hasta 3 MB y 8 megapíxeles. Evita fotos y datos reales.</p>
+        </div>
+        <button class="btn">Enviar reporte</button>
+      </form>
+    {% elif is_carer %}
+      <p>Podrás enviar el reporte del bloque {{ next_block }} al cumplir {{ next_minutes }} minutos de servicio. Actualiza la reserva al llegar a ese momento.</p>
+    {% else %}
+      <p>La cuidadora puede enviar un reporte cada 45 minutos. Encontrarás los avisos en AloKid.</p>
+    {% endif %}
+    {% if demo_mode %}
+      <form method="post" action="{% url 'action' booking.pk 'advance' %}" class="res-demo">
+        {% csrf_token %}
+        <span class="small">Modo demo · Solo este turno</span>
+        <button class="btn secondary">Adelantar 45 minutos</button>
+      </form>
+    {% endif %}
+  {% endif %}
+  <h3>Reportes ({{ report_count }})</h3>
+  {% for report in reports %}
+    <article class="res-entry">
+      <div class="res-inline">
+        <strong>Bloque {{ report.block }}</strong>
+        <span class="small muted">{{ report.created_at|date:"d/m/Y H:i" }} h</span>
+      </div>
+      <p class="res-report">{{ report.text }}</p>
+      {% if report.image %}
+        <a class="res-file" href="{% url 'attachment' report.pk %}" target="_blank" rel="noopener">
+          {% icon "image" %} Ver imagen adjunta
+        </a>
+      {% endif %}
+    </article>
+  {% empty %}
+    {% if is_family or is_carer %}<p class="muted">Sin reportes registrados.</p>
+    {% else %}<p class="muted small">Solo la familia y la cuidadora pueden consultar los reportes y sus imágenes.</p>{% endif %}
+  {% endfor %}
+</section>

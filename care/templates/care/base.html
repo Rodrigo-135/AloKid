@@ -1,0 +1,71 @@
+{% load static ui %}
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}AloKid · Cuidado infantil por horas{% endblock %}</title>
+  <link rel="icon" href="{% static 'care/sun.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'care/site.css' %}">
+  {% block extra_head %}{% endblock %}
+  <script src="{% static 'care/site.js' %}" defer></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Saltar al contenido</a>
+  {% with role=user.profile.role current=request.resolver_match.url_name %}
+  <header class="site-header">
+    <div class="container bar">
+      <div class="brand-wrap"><a class="brand" href="{% url 'home' %}" aria-label="AloKid, inicio"><img src="{% static 'care/sun.svg' %}" alt="">Alo<span>Kid</span></a>{% if user.is_authenticated %}<span class="sim-tag">Simulación</span>{% endif %}</div>
+      <nav id="navigation" aria-label="Menú principal">
+        {% if role == 'admin' %}
+          <a href="{% url 'dashboard' %}" {% if current == 'dashboard' %}aria-current="page"{% endif %}>Administración</a>
+        {% elif role == 'carer' %}
+          <a href="{% url 'availability' %}" {% if current == 'availability' %}aria-current="page"{% endif %}>Disponibilidad</a>
+        {% else %}
+          <a href="{% url 'home' %}" {% if current == 'home' %}aria-current="page"{% endif %}>Inicio</a>
+          <a href="{% url 'search' %}" {% if current == 'search' or current == 'profile' %}aria-current="page"{% endif %}>Cuidadoras</a>
+        {% endif %}
+        {% if user.is_authenticated %}
+          <a href="{% url 'bookings' %}" {% if current == 'bookings' or current == 'booking' %}aria-current="page"{% endif %}>{% if role != 'admin' %}Mis reservas{% else %}Reservas{% endif %}</a>
+        {% else %}
+          <a href="{% url 'home' %}#como-funciona">Cómo funciona</a>
+        {% endif %}
+        <a href="{% url 'help' %}" {% if current == 'help' %}aria-current="page"{% endif %}>Ayuda</a>
+      </nav>
+      <div class="account">
+        {% if user.is_authenticated %}
+          <a class="notice-icon" href="{% url 'notices' %}" aria-label="Avisos, {{ unread }} sin leer">{% icon "bell" %}{% if unread %}<span>{{ unread }}</span>{% endif %}</a>
+          <details class="user-menu">
+            <summary><span class="initial">{{ user.first_name|first }}</span><span class="user-name">{{ user.first_name|truncatechars:14 }}</span>{% icon "chevron-down" %}</summary>
+            <div class="panel stack">
+              <div><strong>{{ user.get_full_name }}</strong><p class="muted small">{{ user.profile.get_role_display }}</p></div>
+              <a href="{% url 'notices' %}">{% icon "bell" %} Avisos</a>
+              <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="text-btn">{% icon "log-out" %} Cerrar sesión</button></form>
+            </div>
+          </details>
+        {% else %}
+          <a class="sign-in" href="{% url 'login' %}">Iniciar sesión</a>
+          <a class="btn" href="{% url 'register' %}">Crear cuenta</a>
+        {% endif %}
+        <button class="menu-toggle" type="button" aria-label="Menú principal" aria-expanded="false" aria-controls="navigation">{% icon "menu" %}{% icon "x" %}</button>
+      </div>
+    </div>
+  </header>
+  {% endwith %}
+  <main id="principal">
+    {% if messages %}
+    <div class="container flashes" role="status">
+      {% for message in messages %}<div class="flash {{ message.tags }}">{% if message.tags == 'error' %}{% icon "circle-alert" %}{% else %}{% icon "circle-check" %}{% endif %}{{ message }}</div>{% endfor %}
+    </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer><div class="container between">
+    <div class="row"><img src="{% static 'care/sun.svg' %}" alt="" width="32"> <strong>AloKid</strong> <span>·</span> Iquique y Alto Hospicio</div>
+    <span>Proyecto INACAP · Simulación con datos ficticios</span>
+  </div></footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,20 @@
+{% extends "care/base.html" %}
+{% load ui %}
+{% block title %}Avisos · AloKid{% endblock %}
+{% block content %}
+<section class="container page narrow stack">
+  <div class="between">
+    <h1>Avisos</h1>
+    {% if unread %}<form method="post">{% csrf_token %}<button type="submit" class="text-btn small">{% icon "check-check" %} Marcar todo como leído</button></form>{% endif %}
+  </div>
+  {% for item in items %}
+    <a class="panel between notice" href="{% if item.booking_id %}{% url 'booking' item.booking_id %}{% else %}{% url 'availability' %}{% endif %}">
+      <div>
+        <div class="row small muted">{% if not item.read %}<span class="badge">Nuevo</span>{% endif %}{{ item.created_at|date:"j b, H:i" }}</div>
+        <strong>{{ item.text }}</strong>
+      </div>
+      {% icon "chevron-right" %}
+    </a>
+  {% empty %}<div class="panel empty">Aquí verás las novedades de tus servicios.</div>{% endfor %}
+</section>
+{% endblock %}

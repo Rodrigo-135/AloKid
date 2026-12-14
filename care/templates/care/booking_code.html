@@ -1,0 +1,68 @@
+{% load ui %}
+<section class="panel res-section" id="code">
+  <h2>{% icon "qr-code" %} {% if stage == "start" %}Inicio del servicio{% else %}Cierre del servicio{% endif %}</h2>
+  {% if too_early %}
+    <p>El código estará disponible al comenzar el horario reservado.</p>
+  {% elif too_late %}
+    <p>El horario reservado ya terminó. Puedes cancelar la reserva para simular el reembolso.</p>
+  {% else %}
+    {% if demo_mode and stage == "start" %}
+      <p class="small muted">En modo demo puedes iniciar el servicio antes del horario reservado.</p>
+    {% endif %}
+    {% if locked %}<p class="res-code-issue">Se alcanzó el límite de {{ pin_limit }} intentos. La familia debe generar otro código.</p>
+    {% elif expired %}<p class="res-code-issue">El código venció. La familia debe generar uno nuevo.</p>
+    {% endif %}
+    {% if is_family %}
+      {% if pin %}
+        <p>Muestra el PIN o el QR a {{ booking.carer.first_name }}. Ambos autorizan una sola vez el {% if stage == "start" %}inicio{% else %}cierre{% endif %} de esta reserva.</p>
+        <div class="res-issued">
+          <div>
+            <span class="eyebrow">PIN de {% if stage == "start" %}inicio{% else %}cierre{% endif %}</span>
+            <strong id="pin">{{ pin }}</strong>
+            <p class="small">Vence a las {{ authorization.expires_at|date:"H:i:s" }} h (hora local)</p>
+          </div>
+          <div>
+            <img width="180" height="180" alt="Código QR para autorizar este turno" src="{{ qr_image }}">
+            <a class="small" id="download-qr" href="{{ qr_image }}" download="alokid-{{ booking.pk }}-{{ stage }}.png">Descargar QR</a>
+          </div>
+        </div>
+        <p class="small muted">Esta pantalla muestra el código una sola vez. Elimina la imagen si la descargaste. Cuando la cuidadora lo valide, actualiza la reserva.</p>
+        <a href="{% url 'booking' booking.pk %}" class="btn secondary">{% icon "refresh-cw" %} Actualizar reserva</a>
+      {% else %}
+        <p>{% if stage == "start" %}Cuando llegue la cuidadora, genera un código para que ella registre el inicio.{% else %}Cuando termine el turno, genera un nuevo código para que la cuidadora registre el cierre.{% endif %}</p>
+        <p class="small muted">El PIN y el QR vencen en {{ ttl }} minutos y comparten un único uso.</p>
+        {% if authorization and not expired and not locked %}
+          <p class="small">Ya emitiste un código válido hasta las {{ authorization.expires_at|date:"H:i:s" }} h. Si generas otro, el anterior dejará de funcionar.</p>
+        {% endif %}
+        <form method="post" action="{% url 'action' booking.pk 'issue' %}">
+          {% csrf_token %}
+          <button class="btn">Generar código de {% if stage == "start" %}inicio{% else %}cierre{% endif %}</button>
+        </form>
+      {% endif %}
+    {% elif is_carer %}
+      <p>Pide el código de {% if stage == "start" %}inicio{% else %}cierre{% endif %} a la familia. Puedes escribir el PIN o leer el QR.</p>
+      <form method="post" id="pin-form" action="{% url 'action' booking.pk 'validate' %}" autocomplete="off">
+        {% csrf_token %}
+        <input type="hidden" name="stage" value="{{ stage }}">
+        <input type="hidden" name="method" value="pin">
+        <label for="pin-input">PIN de 6 dígitos</label>
+        <div class="res-pin-fields">
+          <input id="pin-input" required name="code" inputmode="numeric" maxlength="6" minlength="6" pattern="[0-9]{6}" placeholder="000000">
+          <button class="btn">Validar PIN</button>
+        </div>
+      </form>
+      <form method="post" id="qr-form" action="{% url 'action' booking.pk 'validate' %}" hidden>
+        {% csrf_token %}
+        <input type="hidden" name="stage" value="{{ stage }}">
+        <input type="hidden" name="method" value="qr">
+        <input type="hidden" name="code">
+        <label for="qr-file">Leer QR desde una foto o archivo</label>
+        <input id="qr-file" type="file" accept="image/*" aria-describedby="qr-hint">
+        <p class="small muted" id="qr-hint">Al elegir una imagen se valida el código. La foto se procesa en tu dispositivo.</p>
+        <p role="status" id="qr-result"></p>
+      </form>
+      <noscript>Para leer un QR activa JavaScript o usa el PIN de 6 dígitos.</noscript>
+      <p class="small muted">Cada código dura {{ ttl }} minutos y admite {{ pin_limit }} intentos entre ambos métodos.</p>
+    {% endif %}
+  {% endif %}
+</section>

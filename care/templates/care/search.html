@@ -1,0 +1,19 @@
+{% extends "care/base.html" %}
+{% load ui %}
+{% block title %}Buscar cuidadoras · AloKid{% endblock %}
+{% block content %}
+<section class="container page results">
+  <h1>Buscar cuidadoras</h1>
+  {% include "care/search_form.html" %}
+  <div class="between section-title">
+    <h2>{% if form.is_bound %}{{ carers|length }} cuidadora{{ carers|length|pluralize:"s" }} disponible{{ carers|length|pluralize:"s" }}{% else %}Todas las cuidadoras{% endif %}</h2>
+    {% if form.is_bound %}<a class="text-link" href="{% url 'search' %}">Quitar filtros {% icon "x" %}</a>{% endif %}
+  </div>
+  {% if carers %}
+    {% include "care/cards.html" %}
+    <p class="demo-note">{% icon "badge-check" %} Se revisaron los antecedentes ficticios de estos perfiles. Cada cuidadora declara su propia experiencia.</p>
+  {% else %}
+    <div class="panel empty"><h3>Prueba con otro horario</h3><p>Revisa la fecha, amplía tu búsqueda a otra comuna o consulta todos los perfiles.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

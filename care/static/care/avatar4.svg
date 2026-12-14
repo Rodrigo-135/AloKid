@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <title>Cuidadora de cabello castaño con trenza y blusa coral</title>
+  <rect width="240" height="240" fill="#d2edff"/>
+  <g transform="rotate(6 120 112)">
+    <path fill="#833a2b" d="M56 146C13 70 65 6 132 26c21-9 65 15 64 65-1 27-8 59-26 73-35 27-95 18-114-18"/>
+    <path fill="#ffbd97" d="M99 150v26q-3 11-23 17l9 37h83l-2-40q-24-6-23-16v-24"/>
+    <path fill="#da835f" d="M98 178q19 10 45-10v-20H99"/>
+    <path fill="#ffbd97" d="M67 112c-16-16-26 10-12 21q4 5 17 4m99-26c21-15 24 15 9 23q-3 3-10 3"/>
+    <path d="M57 116q7-4 9 9m115-9q-5-5-8 9" fill="none" stroke="#da835f" stroke-width="3" stroke-linecap="round"/>
+    <path fill="#ffc39a" d="M63 93c0-39 25-53 53-53 39 0 61 20 61 53 0 37-7 56-35 73a44 44 0 0 1-42 0C71 149 63 130 63 93"/>
+    <path fill="#e89065" d="M65 110q7-25 25-25 44 0 57-26l13 24-9-37-72 17-16 17"/>
+    <path fill="#a24b30" d="M65 116C31 80 51 8 132 26c37-8 68 36 47 82q1-10-11-19-15-9-22-37C130 94 68 63 65 116"/>
+    <path fill="#d97540" d="M60 82q0-46 66-50-25 4-37 19 19-12 36-11-12 4-18 11l25-7C116 62 76 57 60 82m85-49q28-4 36 39-5-15-20-20l1-6-6-2-1-5"/>
+    <path fill="none" stroke="#a24b30" stroke-width="3" stroke-linecap="round" d="M162 69c-9 32 27 43 20 76-4 16-4 25 6 29M57 70c-26 34 19 70-16 94"/>
+    <g fill="#f49576">
+      <ellipse cx="85" cy="129" rx="13" ry="7"/>
+      <ellipse cx="156" cy="129" rx="13" ry="7"/>
+    </g>
+    <g fill="#bf6241">
+      <circle cx="88" cy="125" r="1.7"/><circle cx="96" cy="130" r="1.8"/>
+      <circle cx="102" cy="125" r="1.6"/><circle cx="110" cy="125" r="1.5"/>
+      <circle cx="134" cy="125" r="1.5"/><circle cx="142" cy="127" r="1.6"/>
+      <circle cx="151" cy="124" r="1.4"/><circle cx="156" cy="129" r="1.7"/>
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#8f3e2b" stroke-width="5" d="M81 99q10-8 24-4m31 1q12-6 23 4"/>
+      <path stroke="#d87850" stroke-width="3.2" d="M123 115q2 6 6 10 1 4-7 4"/>
+      <path stroke="#522634" stroke-width="3.5" d="M83 107q1 5 10 5m65-4q-4 4-10 4"/>
+    </g>
+    <g fill="#432431">
+      <ellipse cx="97" cy="113" rx="6" ry="8.3"/>
+      <ellipse cx="145" cy="113" rx="6" ry="8.3"/>
+    </g>
+    <g fill="#fffef9">
+      <circle cx="95" cy="109" r="1.8"/><circle cx="143" cy="109" r="1.8"/>
+    </g>
+    <path fill="#9c323f" d="M103 136q22 8 38-1c-5 19-26 24-38 1"/>
+    <path fill="#fffefa" d="M106 137q17 6 32-1c-2 8-23 14-32 1"/>
+    <path fill="#f48276" d="M116 150q7-6 15-1-7 5-15 1"/>
+    <g fill="#15b799">
+      <circle cx="62" cy="137" r="6"/>
+      <circle cx="178" cy="136" r="6"/>
+    </g>
+  </g>
+  <path fill="#f38b67" d="M27 241q7-42 63-57c6 37 46 36 51 0 41 7 68 20 73 57"/>
+  <path fill="none" stroke="#ffcfb5" stroke-width="6" d="M86 185c4 42 55 42 59 0"/>
+  <path fill="#c4624d" d="m184 240-7-32 13 32"/>
+  <path fill="#823729" d="M58 144c6-14 43 6 36 21l-6 7c13 2 14 22 5 28 8 3 16 20 5 28-26 23-51-1-39-17-14 0-24-19-12-29-20-6-7-36 11-38"/>
+  <path fill="#ac5031" d="M62 149q-17 21 20 20 22-13-20-20m-8 9q-22 14-2 24l19-10q-13 1-17-14m24 17q-43 6-28 27 7 9 18-3 9-9 10-24m6 1c16 2 19 27-12 18q8-6 12-18m-21 33 9-9c33-3 36 35 12 26l-23-11"/>
+  <path fill="#d97540" d="M66 155q5 6 17 7-5 4-17 2m-4 22q-10 6-9 12l13-9zm22 25-12-8 5 8-5-1 16 10z"/>
+  <path fill="#ffbf4e" d="M68 234q16 1 25-7l5 7q-13 8-27 9z"/>
+</svg>

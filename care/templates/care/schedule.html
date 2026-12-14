@@ -1,0 +1,6 @@
+{{ form.non_field_errors }}
+{% include "care/field.html" with field=form.date %}
+<div class="pair hours">
+  {% include "care/field.html" with field=form.start %}
+  {% include "care/field.html" with field=form.end %}
+</div>

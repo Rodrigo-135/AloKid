@@ -1,0 +1,97 @@
+Creating test database for alias 'default' ('/workspace/AloKid/.test-7847.sqlite3')...
+Destroying old test database for alias 'default' ('/workspace/AloKid/.test-7847.sqlite3')...
+Found 32 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: auth, care, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying care.0001_initial... OK
+  Applying sessions.0001_initial...test_availability_ownership_and_bookings (care.tests.test_accounts.AccountsTests.test_availability_ownership_and_bookings)
+Alta, cruce y eliminación de horarios respetan titularidad y solicitudes abiertas. ... ok
+test_directory_filters (care.tests.test_accounts.AccountsTests.test_directory_filters)
+Búsqueda por fecha, comuna y hora resta los turnos ocupados y permite el contiguo. ... ok
+test_login_without_demo (care.tests.test_accounts.AccountsTests.test_login_without_demo)
+Sin modo demo se ocultan los controles de acceso rápido. ... ok
+test_notices_scoped (care.tests.test_accounts.AccountsTests.test_notices_scoped)
+Cada cuenta solo lee y marca sus avisos. Familia no accede a administración. ... ok
+test_register_carer_review (care.tests.test_accounts.AccountsTests.test_register_carer_review)
+Solo administración puede aprobar, dejando constancia y aviso. La ficha interna no es pública. ... ok
+test_registration_errors (care.tests.test_accounts.AccountsTests.test_registration_errors)
+Rol administrativo, claves débiles, datos incompletos y usuario duplicado no crean cuentas. ... ok
+test_registration_login_logout (care.tests.test_accounts.AccountsTests.test_registration_login_logout)
+Registro de familia ignora privilegios falsos y destino externo. Se puede salir e ingresar. ... ok
+test_rejection_and_direct_booking (care.tests.test_accounts.AccountsTests.test_rejection_and_direct_booking)
+Una cuidadora pendiente o rechazada no se contrata ni aparece por acceso directo. ... ok
+test_relative_next_and_orphan_account (care.tests.test_accounts.AccountsTests.test_relative_next_and_orphan_account)
+Destino relativo usa la portada y una cuenta de Django sin perfil recibe un error de formulario. ... ok
+test_seed_twice (care.tests.test_accounts.AccountsTests.test_seed_twice)
+Semilla repetida conserva cantidades, claves, decisiones y horarios futuros. ... ok
+test_actor_permissions (care.tests.test_bookings.BookingTests.test_actor_permissions)
+La segunda familia y otra cuidadora no pueden intervenir en reservas ajenas. ... ok
+test_alerts_and_attention (care.tests.test_bookings.BookingTests.test_alerts_and_attention)
+Ambos participantes pueden alertar durante el servicio y solo administración registra atención. ... ok
+test_availability_rechecked_at_payment (care.tests.test_bookings.BookingTests.test_availability_rechecked_at_payment)
+Si el turno deja de estar cubierto, no se genera un cobro aprobado. ... ok
+test_conflicting_and_adjacent_payments (care.tests.test_bookings.BookingTests.test_conflicting_and_adjacent_payments)
+Un minuto superpuesto bloquea la confirmación. El turno consecutivo sí se paga. ... ok
+test_database_rejects_duplicates (care.tests.test_bookings.BookingTests.test_database_rejects_duplicates)
+SQLite impide cobros aprobados, reportes del mismo bloque y valoraciones duplicados. ... ok
+test_decision_and_cancellation (care.tests.test_bookings.BookingTests.test_decision_and_cancellation)
+Solo la asignada decide. Un rechazo o una cancelación previa impide el pago. ... ok
+test_decline_retry_and_snapshot (care.tests.test_bookings.BookingTests.test_decline_retry_and_snapshot)
+Un rechazo conserva la aceptación. El reintento cobra una vez con importes históricos. ... ok
+test_demo_off (care.tests.test_bookings.BookingTests.test_demo_off)
+Con el modo demo desactivado, ni el servidor ni la vista permiten adelantar el reloj. ... ok
+test_http_actions_and_csrf (care.tests.test_bookings.BookingTests.test_http_actions_and_csrf)
+El pago por GET o sin CSRF falla. Los importes enviados por el navegador se ignoran. ... ok
+test_http_authorization_is_not_cached (care.tests.test_bookings.BookingTests.test_http_authorization_is_not_cached)
+El PIN y el PNG del QR solo se muestran al emitir. Recargar el detalle no los revela. ... ok
+test_http_demo_journey (care.tests.test_bookings.BookingTests.test_http_demo_journey)
+Tres sesiones con CSRF recorren la búsqueda, el servicio con PIN y alerta y la valoración. ... ok
+test_one_review_per_finished_service (care.tests.test_bookings.BookingTests.test_one_review_per_finished_service)
+Solo la familia solicitante puede calificar una vez, entre 1 y 5, tras el cierre. ... ok
+test_private_image_and_booking (care.tests.test_bookings.BookingTests.test_private_image_and_booking)
+La imagen privada se entrega a participantes. Otra familia recibe 404 en detalle y adjunto. ... ok
+test_qr_and_pin_share_single_use (care.tests.test_bookings.BookingTests.test_qr_and_pin_share_single_use)
+El QR inicia una sola vez. Un PIN distinto permite cerrar y ambos métodos quedan consumidos. ... ok
+test_qr_is_bound_to_booking_and_replaces_previous (care.tests.test_bookings.BookingTests.test_qr_is_bound_to_booking_and_replaces_previous)
+Un QR reemitido o de otra reserva no inicia el servicio. ... ok
+test_refund_releases_time (care.tests.test_bookings.BookingTests.test_refund_releases_time)
+Cancelar una confirmada registra reembolso, invalida el inicio y libera el horario. ... ok
+test_reports_follow_elapsed_blocks (care.tests.test_bookings.BookingTests.test_reports_follow_elapsed_blocks)
+Se permite un reporte por cada bloque cumplido de 45 minutos y llega un aviso a la familia. ... ok
+test_request_requires_eligible_carer_and_time (care.tests.test_bookings.BookingTests.test_request_requires_eligible_carer_and_time)
+Se exige verificación vigente, turno futuro, ordenado y cubierto por la agenda. ... ok
+test_start_requires_open_window_and_free_carer (care.tests.test_bookings.BookingTests.test_start_requires_open_window_and_free_carer)
+Fuera del modo demo se respeta el inicio previsto. Nunca se abren dos servicios a la vez. ... ok
+test_wrong_expired_and_limited_pin (care.tests.test_bookings.BookingTests.test_wrong_expired_and_limited_pin)
+Los intentos persisten. Al alcanzar el límite tampoco sirve el QR y al vencer falla el PIN. ... ok
+test_concurrent_duplicate (care.tests.test_bookings.ConcurrentPaymentTests.test_concurrent_duplicate)
+Dos confirmaciones simultáneas de una reserva devuelven el mismo comprobante. ... ok
+test_concurrent_overlapping (care.tests.test_bookings.ConcurrentPaymentTests.test_concurrent_overlapping)
+Dos familias intentan confirmar turnos cruzados simultáneamente. Gana un solo pago. ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 1.157s
+
+OK
+Destroying test database for alias 'default' ('/workspace/AloKid/.test-7847.sqlite3')...
+ OK
+System check identified no issues (0 silenced).

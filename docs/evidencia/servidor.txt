@@ -1,0 +1,16 @@
+localhost:3000 / 200 AloKid · Cuidado infantil por horas
+localhost:3000 /ingresar/ 200 Iniciar sesión · AloKid
+localhost:3000 /buscar/ 200 Buscar cuidadoras · AloKid
+127.0.0.1:3000 / 200 AloKid · Cuidado infantil por horas
+127.0.0.1:3000 /ingresar/ 200 Iniciar sesión · AloKid
+127.0.0.1:3000 /buscar/ 200 Buscar cuidadoras · AloKid
+host autorizado / 200 AloKid · Cuidado infantil por horas
+host autorizado /ingresar/ 200 Iniciar sesión · AloKid
+host autorizado /buscar/ 200 Buscar cuidadoras · AloKid
+no-permitido.invalid / 400
+no-permitido.invalid /ingresar/ 400
+no-permitido.invalid /buscar/ 400
+14 objects imported automatically (use -v 2 for details).
+
+Reservas nuevas 0
+Total de horarios 28

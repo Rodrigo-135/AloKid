@@ -1,0 +1,57 @@
+{% extends "care/base.html" %}
+{% load static ui %}
+{% block title %}{{ person.user.get_full_name }} · AloKid{% endblock %}
+{% block content %}
+<section class="container page stack">
+  <a class="text-link" href="{% url 'search' %}{% if request.GET.commune %}?{{ request.GET.urlencode }}{% endif %}">{% icon "arrow-left" %} Cuidadoras</a>
+  <div class="columns profile">
+    <div class="stack">
+      <div class="panel stack">
+        <div class="row identity">
+          <img class="avatar" src="{% static 'care/' %}{{ person.avatar }}" alt="">
+          <div class="stack">
+            <h1>{{ person.user.get_full_name }}</h1>
+            <div class="row"><span class="location">{% icon "map-pin" %} {{ person.commune }}</span><span class="rating">{% icon "star" %}{% if person.n_reviews %}{{ person.score|floatformat:1 }} ({{ person.n_reviews }} reseña{{ person.n_reviews|pluralize:"s" }}){% else %}Sin reseñas{% endif %}</span></div>
+          </div>
+        </div>
+        <span class="badge">{% icon "badge-check" %} Antecedentes ficticios revisados</span>
+        <div><h2>Experiencia declarada</h2><p>{{ person.years }} año{{ person.years|pluralize:"s" }} de experiencia</p></div>
+        <p>{{ person.experience }}</p>
+      </div>
+      <div class="panel stack">
+        <h2>Horarios disponibles</h2>
+        {% for start,end in slots %}
+          <div class="between line-item"><span>{{ start|date:"l j b"|capfirst }}</span><strong>{{ start|date:"H:i" }} – {{ end|date:"H:i" }}</strong></div>
+        {% empty %}<p>Sin horarios disponibles por ahora.</p>{% endfor %}
+      </div>
+      <div class="panel stack">
+        <h2>Reseñas de familias</h2>
+        {% for item in reviews %}
+          <div class="line-item"><div class="rating">{% icon "star" %} <strong>{{ item.rating }}/5</strong> · {{ item.booking.start|date:"j b Y" }}</div><p>{{ item.comment }}</p></div>
+        {% empty %}<p>Esta cuidadora aún no tiene reseñas.</p>{% endfor %}
+      </div>
+    </div>
+    <aside class="panel stack book-panel">
+      <h2>{{ person.rate|clp }} <span class="small muted">por hora</span></h2>
+      {% if not slots %}
+        <p>Esta cuidadora aún no tiene horarios libres.</p>
+        <a class="btn secondary" href="{% url 'search' %}">Buscar otra cuidadora</a>
+      {% elif not user.is_authenticated %}
+        <p>Para solicitar este servicio, ingresa con una cuenta de familia.</p>
+        {% if form.is_bound %}<p class="badge">{{ form.date.value }} · {{ form.start.value }} – {{ form.end.value }}</p>{% endif %}
+        <a class="btn" href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">Iniciar sesión</a>
+        <a class="btn secondary" href="{% url 'register' %}?next={{ request.get_full_path|urlencode }}">Crear cuenta</a>
+      {% elif user.profile.role == "family" %}
+        <form method="post" action="{% url 'request_booking' person.user_id %}" class="stack" id="request-form" data-rate="{{ person.rate }}">
+          {% csrf_token %}
+          {% include "care/schedule.html" %}
+          <div class="between line-item"><span>Total estimado</span><strong id="estimate" aria-live="polite">Según horario</strong></div>
+          <button type="submit" class="btn">Enviar solicitud {% icon "arrow-right" %}</button>
+        </form>
+        <p class="small muted">La comisión está incluida. Solo simulas el pago si la cuidadora acepta.</p>
+      {% else %}<p>Solo una cuenta de familia puede enviar solicitudes.</p>{% endif %}
+      <a class="text-link small" href="{% url 'help' %}">{% icon "shield-check" %} Garantía simulada de AloKid</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

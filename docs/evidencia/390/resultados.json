@@ -1,0 +1,125 @@
+{
+  "chromium": "156.0.8078.79",
+  "fecha_turno": "2026-12-15",
+  "horario": [
+    "12:00",
+    "14:00"
+  ],
+  "casos": [
+    {
+      "captura": "01-inicio.png",
+      "ancho": 390,
+      "observado": "Portada pública e ilustración cargadas."
+    },
+    {
+      "captura": "02-registro.png",
+      "ancho": 390,
+      "observado": "Primer foco de teclado en saltar al contenido. Registro con dos roles públicos."
+    },
+    {
+      "captura": "03-ingresar.png",
+      "ancho": 390,
+      "observado": "Acceso por usuario y contraseña."
+    },
+    {
+      "captura": "04-disponibilidad.png",
+      "ancho": 390,
+      "observado": "Gestión de horarios visible para la cuidadora."
+    },
+    {
+      "captura": "05-buscar.png",
+      "ancho": 390,
+      "observado": "Camila Torres disponible en Iquique de 12:00 a 14:00."
+    },
+    {
+      "captura": "06-perfil.png",
+      "ancho": 390,
+      "observado": "La familia puede solicitar el servicio."
+    },
+    {
+      "captura": "07-solicitud.png",
+      "ancho": 390,
+      "observado": "Solicitud creada en /reservas/5/."
+    },
+    {
+      "captura": "08-reservas.png",
+      "ancho": 390,
+      "observado": "La cuidadora puede abrir la solicitud desde sus reservas."
+    },
+    {
+      "captura": "09-aceptar.png",
+      "ancho": 390,
+      "observado": "POST sin token denegado (403). Formulario de aceptación válido."
+    },
+    {
+      "captura": "10-rechazo.png",
+      "ancho": 390,
+      "observado": "Se rechazó el pago y sigue disponible el reintento."
+    },
+    {
+      "captura": "11-comprobante.png",
+      "ancho": 390,
+      "observado": "Una segunda aprobación conserva un comprobante. Total $12.000, comisión $1.800 y neto $10.200."
+    },
+    {
+      "captura": "12-cruce.png",
+      "ancho": 390,
+      "observado": "El mismo horario confirmado quedó fuera de la búsqueda de familia2."
+    },
+    {
+      "captura": "13-inicio-servicio.png",
+      "ancho": 390,
+      "observado": "Inicio con QR. Aún no se puede reportar."
+    },
+    {
+      "captura": "14-avance.png",
+      "ancho": 390,
+      "observado": "Tras avanzar 45 minutos se habilitó el reporte."
+    },
+    {
+      "captura": "15-avisos.png",
+      "ancho": 390,
+      "observado": "La familia recibió el aviso del nuevo reporte."
+    },
+    {
+      "captura": "16-reporte.png",
+      "ancho": 390,
+      "observado": "Reporte con imagen privada (200). Familia2 recibe 404 en reserva y archivo."
+    },
+    {
+      "captura": "17-alerta.png",
+      "ancho": 390,
+      "observado": "Alerta de cuidadora registrada en el servicio activo."
+    },
+    {
+      "captura": "18-panel.png",
+      "ancho": 390,
+      "observado": "Alerta disponible para atención en administración."
+    },
+    {
+      "captura": "19-atencion.png",
+      "ancho": 390,
+      "observado": "La persona que activó la alerta ve la respuesta."
+    },
+    {
+      "captura": "20-cierre.png",
+      "ancho": 390,
+      "observado": "Cierre con PIN y código distinto. El PIN incorrecto mantuvo su etapa."
+    },
+    {
+      "captura": "21-valoracion.png",
+      "ancho": 390,
+      "observado": "Se guardaron cinco estrellas y se rechazó el envío desde otra pestaña."
+    },
+    {
+      "captura": "22-reputacion.png",
+      "ancho": 390,
+      "observado": "El comentario aparece en el perfil de la cuidadora."
+    },
+    {
+      "captura": "23-salir.png",
+      "ancho": 390,
+      "observado": "Tras cerrar sesión, la reserva vuelve a pedir autenticación."
+    }
+  ]
+}

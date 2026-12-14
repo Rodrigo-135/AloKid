@@ -1,0 +1,31 @@
+{% extends "care/base.html" %}
+{% load static ui %}
+{% block content %}
+<div class="intro">
+  <section class="container hero">
+    <div class="hero-copy">
+      <span class="local">{% icon "map-pin" %} Iquique y Alto Hospicio</span>
+      <h1>Cuidado infantil<br><span>por horas<svg viewBox="0 0 325 24" preserveAspectRatio="none" aria-hidden="true"><path d="M5 19Q145 -5 316 14" stroke="#ffbf3f" stroke-width="8" stroke-linecap="round" fill="none"/></svg></span></h1>
+      <p>Encuentra cuidadoras verificadas cerca de ti. Reserva y recibe reportes cada 45 minutos.</p>
+    </div>
+    <img class="hero-art" width="600" height="470" src="{% static 'care/hero.svg' %}" alt="Una cuidadora lee un cuento con un niño junto al mar.">
+  </section>
+  <div class="container finder">{% include "care/search_form.html" %}</div>
+</div>
+<section class="container featured">
+  <div class="between section-title"><h2>Cuidadoras destacadas</h2><a class="text-link" href="{% url 'search' %}">Ver todas {% icon "arrow-right" %}</a></div>
+  {% include "care/cards.html" %}
+  <p class="demo-note">{% icon "info" %} Simulación educativa. Todos los perfiles, pagos y antecedentes son ficticios.</p>
+</section>
+<section id="como-funciona" class="how">
+  <div class="container">
+    <h2>Cómo funciona AloKid</h2>
+    <div class="steps">
+      <div><span>{% icon "search" %}</span><h3>Busca una cuidadora</h3><p>Elige comuna y horario. Revisa su experiencia declarada, antecedentes revisados y reseñas.</p></div>
+      <div><span>{% icon "calendar-check" %}</span><h3>Reserva por horas</h3><p>Envía una solicitud. Cuando la acepten, simula el pago para confirmar tu horario.</p></div>
+      <div><span>{% icon "hand-heart" %}</span><h3>Sigue el servicio</h3><p>Autoriza el inicio y el cierre con PIN o QR. Recibe reportes cada 45 minutos y califica la atención.</p></div>
+    </div>
+    <a class="text-link" href="{% url 'help' %}">Conoce la garantía simulada de AloKid {% icon "arrow-right" %}</a>
+  </div>
+</section>
+{% endblock %}

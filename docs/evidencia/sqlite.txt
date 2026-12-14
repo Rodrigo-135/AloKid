@@ -1,0 +1,43 @@
+SQLite 3.53.1
+PRAGMA integrity_check: ok
+PRAGMA foreign_key_check: []
+profile 7
+availability 28
+booking 5
+payment 7
+report 2
+authorization 4
+alert 2
+review 5
+notice 20
+booking id,status,rate,total,commission,net,demo_minutes,started_at,finished_at
+(1, 'finished', 6000, 12000, 1800, 10200, 0, '2026-12-13 13:00:00', '2026-12-13 15:00:00')
+(2, 'finished', 5500, 11000, 1650, 9350, 0, '2026-12-12 13:00:00', '2026-12-12 15:00:00')
+(3, 'finished', 7000, 14000, 2100, 11900, 0, '2026-12-11 13:00:00', '2026-12-11 15:00:00')
+(4, 'finished', 6000, 12000, 1800, 10200, 45, '2026-12-14 14:59:35.222986', '2026-12-14 15:44:40.707092')
+(5, 'finished', 6000, 12000, 1800, 10200, 45, '2026-12-14 14:59:53.548818', '2026-12-14 15:44:57.126610')
+payment id,booking_id,status,amount
+(1, 1, 'approved', 12000)
+(2, 2, 'approved', 11000)
+(3, 3, 'approved', 14000)
+(4, 4, 'declined', 12000)
+(5, 4, 'approved', 12000)
+(6, 5, 'declined', 12000)
+(7, 5, 'approved', 12000)
+report booking_id,block,length(text),length(image)>0
+(4, 1, 36, 1)
+(5, 1, 36, 1)
+authorization booking_id,stage,attempts,used_at IS NOT NULL
+(4, 'start', 1, 1)
+(4, 'finish', 0, 1)
+(5, 'start', 0, 1)
+(5, 'finish', 1, 1)
+alert booking_id,raised_by_id,attended_by_id
+(4, 2, 1)
+(5, 4, 1)
+review booking_id,rating
+(1, 5)
+(2, 4)
+(3, 5)
+(4, 5)
+(5, 5)

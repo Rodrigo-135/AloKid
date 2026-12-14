@@ -1,0 +1,143 @@
+{% extends "care/booking_base.html" %}
+{% load ui static %}
+{% block title %}Reserva #{{ booking.pk }} · AloKid{% endblock %}
+{% block content %}
+<section class="container page res">
+  <nav class="res-nav" aria-label="Acciones de la reserva">
+    <a href="{% url 'bookings' %}">{% icon "arrow-left" %} Reservas</a>
+    <a href="{% url 'booking' booking.pk %}" id="refresh">{% icon "refresh-cw" %} Actualizar</a>
+  </nav>
+
+  <header class="res-overview">
+    <div class="res-inline">
+      <h1>{% if booking.status == "finished" %}Resumen{% else %}Reserva{% endif %} #{{ booking.pk }}</h1>
+      {% include "care/booking_status.html" %}
+    </div>
+    <div class="res-meta">
+      <span>{% icon "calendar" %} {{ booking.start|date:"l j \d\e F \d\e Y"|capfirst }}</span>
+      <span>{% icon "clock" %} {{ booking.start|date:"H:i" }} a {{ booking.end|date:"H:i" }} h</span>
+      <span>{% icon "map-pin" %} {{ booking.commune }}</span>
+    </div>
+    <p>{% if not is_family %}Familia <strong>{{ booking.family.get_full_name }}</strong>{% endif %}{% if not is_family and not is_carer %} · {% endif %}{% if not is_carer %}Cuidadora <strong>{{ booking.carer.get_full_name }}</strong>{% endif %}</p>
+  </header>
+
+  <div class="res-grid">
+    <div class="res-main">
+      {% if can_alert %}
+        <form method="post" action="{% url 'action' booking.pk 'alert' %}" id="alert-form" class="res-help">
+          {% csrf_token %}
+          {% if pending_alert %}
+            <a href="#alerts" class="btn danger">{% icon "alert-circle" %} Alerta pendiente</a>
+          {% else %}
+            <button class="btn danger">{% icon "alert-circle" %} Alerta de prueba</button>
+          {% endif %}
+          <p class="small">Simulación interna. Avisa a administración y a la otra persona. No contacta a emergencias.</p>
+        </form>
+      {% endif %}
+
+      {% if booking.status == "requested" %}
+        <section class="panel res-section">
+          {% if is_carer %}
+            <h2>Responde la solicitud</h2>
+            <p>Por este turno recibirías {{ booking.net|clp }}. El horario se confirma cuando la familia paga.</p>
+            <div class="res-actions">
+              <form method="post" action="{% url 'action' booking.pk 'accept' %}">{% csrf_token %}<button class="btn">Aceptar solicitud</button></form>
+              <form method="post" action="{% url 'action' booking.pk 'reject' %}">{% csrf_token %}<button class="btn secondary">Rechazar</button></form>
+            </div>
+          {% else %}
+            <h2>Esperando respuesta de la cuidadora</h2>
+            <p>Si acepta, la familia podrá simular el pago para confirmar el horario.</p>
+          {% endif %}
+        </section>
+      {% elif booking.status == "accepted" %}
+        <section class="panel res-section">
+          {% if is_family %}
+            <h2>Confirma con el pago</h2>
+            <p>Tu solicitud fue aceptada. Simula el pago de <strong>{{ booking.total|clp }}</strong> para reservar el horario. La comisión de {{ booking.commission|clp }} ya está incluida.</p>
+            <p class="small muted">Prueba sin cobro real. Si el pago se rechaza, puedes intentarlo otra vez.</p>
+            <form class="res-actions" method="post" action="{% url 'action' booking.pk 'pay' %}">
+              {% csrf_token %}
+              <button class="btn" name="approve" value="1">{% icon "credit-card" %} Simular aprobación</button>
+              <button class="btn secondary" name="approve" value="0">Simular rechazo</button>
+            </form>
+          {% else %}
+            <h2>Esperando el pago de la familia</h2>
+            <p>El horario quedará confirmado si se aprueba el pago y sigue disponible.</p>
+          {% endif %}
+        </section>
+      {% elif in_service %}
+        {% if pin %}
+          {% include "care/booking_code.html" %}
+        {% endif %}
+        {% if booking.status == "active" %}
+          {% include "care/booking_reports.html" %}
+        {% endif %}
+        {% if is_carer or is_family and not pin %}
+          {% include "care/booking_code.html" %}
+        {% elif booking.status == "confirmed" and not pin %}
+          <section class="panel res-section">
+            <h2>Turno confirmado</h2>
+            <p>La familia debe generar el código de inicio para que la cuidadora lo valide. Si se activa una alerta de prueba, podrás atenderla desde el panel.</p>
+            <a class="btn secondary" href="{% url 'dashboard' %}">Ir a administración</a>
+          </section>
+        {% endif %}
+      {% elif booking.status == "finished" %}
+        {% include "care/booking_reports.html" %}
+        {% include "care/booking_review.html" %}
+      {% elif booking.status == "cancelled" or booking.status == "rejected" %}
+        <section class="panel res-section">
+          {% if booking.status == "cancelled" %}
+            <h2>Reserva cancelada</h2>
+            <p>El turno se canceló antes de empezar. Si hubo un pago aprobado, el comprobante indica su reembolso de prueba.</p>
+          {% else %}
+            <h2>Solicitud rechazada</h2>
+            <p>La cuidadora declinó la solicitud. No se generó ningún cobro.</p>
+          {% endif %}
+          {% if is_family %}<a class="btn" href="{% url 'search' %}">Buscar otro horario</a>{% endif %}
+        </section>
+      {% endif %}
+
+      {% if alerts %}
+        <section class="panel res-section" id="alerts">
+          <h2>{% icon "bell" %} Alertas de prueba</h2>
+          {% for alert in alerts %}
+            <article class="res-entry">
+              <div class="res-inline">
+                <strong>{{ alert.raised_by.get_full_name }}</strong>
+                {% if alert.attended_at %}<span class="badge">Atendida</span>{% else %}<span class="badge warn">Pendiente de atención</span>{% endif %}
+              </div>
+              <p class="muted small">{{ alert.created_at|date:"d/m/Y H:i" }} h</p>
+              {% if alert.attended_at %}
+                <p>{{ alert.note }}</p>
+                <p class="muted small">Atendió {{ alert.attended_by.get_full_name }} · {{ alert.attended_at|date:"d/m/Y H:i" }} h</p>
+              {% elif not is_family and not is_carer %}
+                <a href="{% url 'dashboard' %}">Atender en administración</a>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </section>
+      {% endif %}
+    </div>
+
+    <aside class="res-side">
+      {% include "care/booking_cost.html" %}
+      {% if can_cancel %}
+        <details class="panel res-cancel">
+          <summary>Cancelar reserva</summary>
+          <p>Esta acción es definitiva.{% if booking.status == "confirmed" %} AloKid simulará el reembolso de {{ booking.total|clp }}.{% endif %}</p>
+          <form method="post" action="{% url 'action' booking.pk 'cancel' %}">
+            {% csrf_token %}<button class="btn secondary">Confirmar cancelación</button>
+          </form>
+        </details>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  {{ block.super }}
+  {% if in_service and is_carer %}
+    <script defer src="{% static 'care/vendor/jsQR-1.4.0.js' %}"></script>
+    <script defer src="{% static 'care/booking.js' %}"></script>
+  {% endif %}
+{% endblock %}

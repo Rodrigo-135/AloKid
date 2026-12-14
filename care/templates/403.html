@@ -1,0 +1,9 @@
+{% extends 'care/base.html' %}
+{% block title %}Acceso restringido · AloKid{% endblock %}
+{% block content %}
+<section class="container page narrow stack">
+  <h1>Acceso restringido</h1>
+  <p>Tu cuenta no tiene permiso para realizar esta acción.</p>
+  <a class="text-link" href="{% url 'home' %}">Volver al inicio</a>
+</section>
+{% endblock %}

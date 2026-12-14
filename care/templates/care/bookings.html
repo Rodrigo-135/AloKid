@@ -1,0 +1,50 @@
+{% extends "care/booking_base.html" %}
+{% load ui %}
+{% block title %}Reservas · AloKid{% endblock %}
+{% block content %}
+<section class="container page res">
+  <header class="res-heading">
+    <h1>{% if user.profile.role == "admin" %}Todas las reservas{% else %}Mis reservas{% endif %}</h1>
+    {% if user.profile.role == "family" %}
+      <a href="{% url 'search' %}" class="btn">Buscar cuidadora</a>
+    {% elif user.profile.role == "carer" %}
+      <a href="{% url 'availability' %}" class="btn secondary">{% icon "calendar" %} Mi disponibilidad</a>
+    {% endif %}
+  </header>
+  <div class="res-list">
+  {% for booking in bookings %}
+    <a href="{% url 'booking' booking.pk %}" class="panel res-card">
+      <div class="res-when">
+        <span>{{ booking.start|date:"M" }}</span>
+        <strong>{{ booking.start|date:"d" }}</strong>
+        <span>{{ booking.start|date:"Y" }}</span>
+      </div>
+      <div class="res-card-main">
+        <div class="res-inline">
+          <h2>{% if user.profile.role == "family" %}{{ booking.carer.get_full_name }}{% elif user.profile.role == "carer" %}{{ booking.family.get_full_name }}{% else %}{{ booking.family.get_full_name }} · {{ booking.carer.get_full_name }}{% endif %}</h2>
+          {% include "care/booking_status.html" %}
+        </div>
+        <p class="muted small">#{{ booking.pk }} · {{ booking.commune }} · {{ booking.start|date:"H:i" }} a {{ booking.end|date:"H:i" }} h</p>
+        <p class="res-next">
+          {% if user.profile.role == "admin" %}Ver detalle
+          {% elif booking.status == "requested" %}{% if user.profile.role == "family" %}Esperando respuesta de la cuidadora{% else %}Responde la solicitud{% endif %}
+          {% elif booking.status == "accepted" %}{% if user.profile.role == "family" %}Paga para confirmar{% else %}Esperando el pago de la familia{% endif %}
+          {% elif booking.status == "confirmed" %}{% if user.profile.role == "family" %}Genera el código de inicio{% else %}Valida el código de inicio{% endif %}
+          {% elif booking.status == "active" %}{% if user.profile.role == "family" %}Revisa los reportes o autoriza el cierre{% else %}Envía un reporte o valida el cierre{% endif %}
+          {% elif booking.status == "finished" and not booking.review and user.profile.role == "family" %}Califica el servicio
+          {% else %}Ver resumen{% endif %}
+        </p>
+      </div>
+      <strong class="res-card-price">{% if user.profile.role == "carer" %}{{ booking.net|clp }} neto{% else %}{{ booking.total|clp }}{% endif %}</strong>
+      {% icon "chevron-right" %}
+    </a>
+  {% empty %}
+    <div class="panel empty">
+      <h2>Aún no hay reservas</h2>
+      {% if user.profile.role == "family" %}<p>Busca por comuna y horario para enviar tu primera solicitud.</p>
+      {% elif user.profile.role == "carer" %}<p>Cuando una familia solicite un horario, podrás responder desde aquí.</p>{% endif %}
+    </div>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}

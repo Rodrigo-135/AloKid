@@ -1,0 +1,6 @@
+{% extends "care/base.html" %}
+{% load static %}
+{% block extra_head %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'care/booking.css' %}">
+{% endblock %}

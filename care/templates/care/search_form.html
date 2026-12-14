@@ -1,0 +1,24 @@
+{% load ui %}
+<form id="search-form" action="{% url 'search' %}" method="get" class="search-box">
+  <div class="search-fields">
+    <div class="filter commune">
+      {% icon "map-pin" %}
+      <div><label for="{{ form.commune.id_for_label }}">Comuna</label>{{ form.commune }}</div>
+      {% icon "chevron-down" %}
+    </div>
+    <div class="filter date">
+      {% icon "calendar-days" %}
+      <div><label for="{{ form.date.id_for_label }}">Fecha</label>{{ form.date }}</div>
+    </div>
+    <div class="filter">
+      {% icon "clock" %}
+      <div><label for="{{ form.start.id_for_label }}">Desde</label>{{ form.start }}</div>
+    </div>
+    <div class="filter">
+      {% icon "clock" %}
+      <div><label for="{{ form.end.id_for_label }}">Hasta</label>{{ form.end }}</div>
+    </div>
+    <button type="submit" class="btn search-btn">{% icon "search" %} Buscar cuidadoras</button>
+  </div>
+  {% if form.errors %}<div class="search-errors">{{ form.non_field_errors }}{% for field in form %}{{ field.errors }}{% endfor %}</div>{% endif %}
+</form>

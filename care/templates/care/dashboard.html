@@ -1,0 +1,51 @@
+{% extends "care/base.html" %}
+{% load ui %}
+{% block title %}Administración · AloKid{% endblock %}
+{% block content %}
+<section class="container page stack">
+  <h1>Administración</h1>
+  <p>Los antecedentes y las alertas son ficticios. Las acciones solo se registran dentro de AloKid.</p>
+  <div class="columns even">
+    <section class="stack">
+      <h2>Alertas de prueba</h2>
+      {% for alert in alerts %}
+        <article class="panel stack">
+          <div class="between"><a class="text-link" href="{% url 'booking' alert.booking_id %}">Reserva #{{ alert.booking_id }} {% icon "arrow-up-right" %}</a>
+          {% if alert.attended_at %}<span class="badge">Atendida</span>{% else %}<span class="badge urgent">Por atender</span>{% endif %}</div>
+          <p>{{ alert.raised_by.get_full_name }} · {{ alert.created_at|date:"j b Y, H:i" }}</p>
+          {% if alert.attended_at %}
+            <p>{{ alert.note }}</p><p class="muted small">{{ alert.attended_by.get_full_name }} · {{ alert.attended_at|date:"j b Y, H:i" }}</p>
+          {% else %}
+            <form class="stack attend-form" method="post" action="{% url 'attend' alert.pk %}">{% csrf_token %}
+              <div class="field"><label for="attention{{ alert.pk }}">Atención simulada</label><textarea id="attention{{ alert.pk }}" name="note" rows="2" maxlength="500" required></textarea></div>
+              <button class="btn" type="submit">Registrar atención</button>
+            </form>
+          {% endif %}
+        </article>
+      {% empty %}<div class="panel empty">No hay alertas registradas.</div>{% endfor %}
+    </section>
+    <section class="stack">
+      <h2>Revisión de cuidadoras</h2>
+      {% for person in pending %}
+        <article class="panel stack">
+          <div class="between"><h3>{{ person.user.get_full_name }}</h3><span class="badge warn">Pendiente</span></div>
+          <p><strong>Experiencia declarada · {{ person.years }} año{{ person.years|pluralize:"s" }}</strong><br>{{ person.experience }}</p>
+          <p><strong>Antecedentes ficticios</strong><br>{{ person.background }}</p>
+          <form class="stack" method="post" action="{% url 'verify' person.pk %}">{% csrf_token %}
+            <div class="field"><label for="note{{ person.pk }}">Fundamento de la decisión</label><textarea id="note{{ person.pk }}" name="note" rows="2" maxlength="500" required></textarea></div>
+            <div class="row">
+              <button type="submit" name="decision" value="verified" class="btn">Aprobar</button>
+              <button type="submit" name="decision" value="rejected" class="btn secondary">Rechazar</button>
+            </div>
+          </form>
+        </article>
+      {% empty %}<p class="panel">No hay revisiones pendientes.</p>{% endfor %}
+      <div class="panel stack"><h3>Decisiones registradas</h3>
+        {% for person in reviewed %}
+          <div class="line-item"><strong>{{ person.user.get_full_name }} · {{ person.get_review_status_display }}</strong><p>{{ person.review_note }}</p><p class="small muted">{{ person.reviewed_by.get_full_name }} · {{ person.reviewed_at|date:"j b Y, H:i" }}</p></div>
+        {% empty %}<p>Aún no hay decisiones.</p>{% endfor %}
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% load ui static %}
+<div class="cards">
+  {% for person in carers %}
+    <a class="panel carer-card" data-username="{{ person.user.username }}" href="{% url 'profile' person.user_id %}{% if form.is_bound %}?{{ request.GET.urlencode }}{% endif %}">
+      <div class="card-top">
+        <div class="avatar"><img src="{% static 'care/' %}{{ person.avatar }}" alt=""></div>
+        <div>
+          <h3>{{ person.user.get_full_name }} <span class="verified" role="img" title="Antecedentes ficticios revisados" aria-label="Verificada">{% icon "badge-check" %}</span></h3>
+          <div class="rating">
+            {% if person.n_reviews %}{% icon "star" %}<strong>{{ person.score|floatformat:1 }}</strong>
+            <span class="muted">({{ person.n_reviews }} reseña{{ person.n_reviews|pluralize:"s" }})</span>
+            {% else %}<span class="muted">Sin reseñas aún</span>{% endif %}
+          </div>
+          <div class="location">{% icon "map-pin" %} {{ person.commune }}</div>
+        </div>
+      </div>
+      <p class="experience">{{ person.years }} año{{ person.years|pluralize:"s" }} de experiencia declarada</p>
+      <div class="between"><strong>{{ person.rate|clp }} <span>/ hora</span></strong><span class="text-link">Ver perfil {% icon "arrow-right" %}</span></div>
+    </a>
+  {% endfor %}
+</div>

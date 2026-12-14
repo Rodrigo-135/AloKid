@@ -1,0 +1,3 @@
+<span class="badge{% if booking.status == 'requested' or booking.status == 'accepted' %} warn{% elif booking.status == 'cancelled' or booking.status == 'rejected' %} res-inactive{% endif %}">
+  {{ booking.get_status_display }}
+</span>
